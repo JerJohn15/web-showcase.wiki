@@ -11,6 +11,9 @@ Below are some of the basic future features that I think we should incorporate i
 
 * **Example's Tab** - Since the amount of 'toys' we will be growing over time, a tab for showcasing each example, should be created where the user can view a portfolio of items.
 
+* **Exchange Rates** - This section will display a list of popular exchange rates in real time. 
+
+
      _This list will be updated as more potential features are identified. I will also include documentation for my design._ 
 
 
