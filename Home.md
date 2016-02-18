@@ -1,3 +1,3 @@
 Welcome to the stock-quotes-and-recco wiki!
 
-_Please check the 'Future  Features' page for a current list of desired features that I would like to incorporate into the project._
+_Here you will find information regarding the design process of some of the features that were implemented in this project. To read about some of the most recent features that were implemented, see *Summary of Features* section. _

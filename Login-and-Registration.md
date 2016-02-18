@@ -1,0 +1,327 @@
+#Login and Registration Design
+
+###Part 1
+
+*This wiki section explains how I implemented the first demo of the Login and Registration feature in my forked repository of [stock-quotes-and-recco](https://github.com/JerJohn15/stock-quotes-and-recco).*
+
+
+####Coming up with the Idea
+
+For my current task in the *stock-quotes-and-recco* project, I wanted to create a login and registration feature, since the original version has a logout button that alerts the user they have logged out upon clicking the button.
+
+![logout](https://github.com/Rkiouak/stock-quotes-and-recco/logout-button.png)
+
+In the both features, I wanted to include a screen, containing the appropriate forms upon popping up, whenever the user clicks either the login or register buttons:
+
+![modals](https://github.com/Rkiouak/stock-quotes-and-recco/login-modal-v1.emf)
+
+Although I have seen modals all the time when I browse sites, it wasn't until I heard a podcast episode of Hubspot's [UX and Growth Show] (http://austinknight.com/writing/the-death-of-the-popup-and-rise-of-the-modal/), that I had become familiar with the term. After learning what they were, I decided why not implement one in my current project?
+
+Instead of implementing my own, I decided to go ahead and use the 'Modal' component contained within Node JS's [react-bootstrap](http://react-bootstrap.github.io/components.html) package, since bootstrap has already been utilized in the project already.
+
+
+####Designing the Features
+
+
+To incorporate modals into this project, I wanted to create two additional components,
+*Login* and *CreateAccount* that contain the front-end for each screen inside of Bootstrap's
+'Modal' component, in addition to revising the *NavigationBar* component so that it contains a 'login' and 'register' button. With these features included, whenever the user clicks these buttons from the navigation bar, a modal will show with either the Login or Registration forms within their respective components. (*Note These forms should show whenever the user clicks these buttons on any page with the navigation bar present.*)
+
+![design of buttons with components](https://github.com/Rkiouak/stock-quotes-and-recco/buttonClick-Diagram.emf)
+
+
+Here are the locations of the relevant files needed for this feature:
+
+**Project Directory**
+
+```javascript
+stock-quotes-and-recco
+src/
+---js/
+-------- components/
+-----Views/ //These contain the views for each individual page
+----Account/
+--------CreateAccount.js//registration page
+--------Login.js//login page
+----Pages/
+--------Home.js//the home page
+--App.js//Backend for rendering each page
+--NavigationBar.js//Navigation Bar for navigating each page
+-app.js//routing paths for each component
+```
+
+#####Designing the Modal and Login/Registration Form
+
+As explained in the official documentation, bootstrap's Modal component contains stub components that handle the action of opening and closing the modal (Modal), the modal header (Modal.Header, Modal.title), the main content displayed (Modal.body) and footer Modal.footer).
+
+Given this template I've designed both Login and CreateAccount components as forms which display input fields for entering in a desired Username, and Password, as well as buttons for submitting user information (both forms), clearing all fields from a form (registration feature only), and registering an account (login feature only).
+
+Below is a prototype design of what each form should look like:
+
+![login-GUI](https://github.com/Rkiouak/stock-quotes-and-recco/Login-Wireframe.emf)
+
+![register-GUI](https://github.com/Rkiouak/stock-quotes-and-recco/Registration-Wireframe.emf)
+
+
+
+#####Handling Action Events Within the Modal
+
+
+Within the main MODAL component, react-bootstrap has the properties (also known as props), **show** and **onHide** that are used to control the action of the modal opening and closing (see the props table in the Modal section). Upon looking at the documentation, I noticed that  in order for both props to work, it requires a function and a state to be set within both objects. Also, the modals used in each example, only utilize modals from within a single component. Since I wanted to implement modals in a new component when a button is clicked from within a separate one, I needed to figure out if there was a way to pass a component state from one component to another. Fortunately, there exists a way to do this.
+
+#####Designing Action Events Within the Modal
+
+According to [this](http://facebook.github.io/react/docs/thinking-in-react.html) tutorial from Facebook, their method for handling state values between components is to
+to pass the component states that you want to use, from one component to another, via its properties (these components are also known as the parent and child component). Whenever you need to access that property again from the child, call the property that you created in the parent component, from within the child component. So I took that information and made the following steps:
+
+(1) Create properties to be passed to the child component in it's parent.
+
+(2) Pass these properties to the child component.
+
+(3) Access these properties from the parent within the child component, whenever needed.
+
+So within my project, I first needed to identify the parent and child components:
+
+![Parent-Child-Component-Relationship](https://github.com/Rkiouak/stock-quotes-and-recco/Parent-Child-Component-Relationship.emf)
+
+The image above, shows the relationship my 'App' component has to its three children: 'NavigationBar', 'Login', and 'CreateAccount'.
+
+Next, I had to figure out where I wanted to implement the main process and how it should function. I took the above steps and tweaked them to fit my project. Observe the following diagram:
+
+![process for handling states](https://github.com/Rkiouak/stock-quotes-and-recco/login-registration-steps.emf)
+
+As the image above shows, I needed to first (1) create states and setter functions, within the App component, then (2) render the  NavigationBar with the setter functions passed through as properties. From there, (3) whenever a user clicks either button from the NavigationBar, I'll need to send a request back to the App component that a button has been clicked and (4) render a Login or CreateAccount component -with a state and function passed through as properties-. Next, I'll need to (5) accept the state request from the App component to open the modal, and finally, (6) send a request back to the App component to close the modal, when the user decides to exit it.
+
+Now let me explain how I implemented this.
+
+#####Implementing the Features
+
+
+In my App component, I've created created two boolean states, one for handling the acknowledgement of each button event taking place, and four function setters, to handle the changing values as they are called from within each child components. **Note:** I've passed functions inside the NavigationBar, because the button's *onClick* handler only accepts functions inside them (try to pass something other than a function to see what happens).
+
+
+
+```javascript
+//App.js
+//initialization of the states
+getInitialState: function(){
+  return { showLogin: false, showRegister: false};
+},
+
+<div className ="NavBar">
+  <NavigationBar onLogin = {this.openLogin}
+    onRegister = {this.openRegister}/>
+</div>
+
+//The setters which monitor whether or not the modal is active
+openLogin: function(){
+  this.setState(
+    {  showLogin: true  }
+  );
+
+},
+
+openRegister: function(){
+  this.setState(
+    {  showRegister: true  }
+  );
+
+},
+
+closeLogin: function(){
+
+  this.setState(
+    {  showLogin: false  }
+  );
+
+},
+closeRegister: function(){
+
+  this.setState(
+    {  showRegister: false  }
+  );
+
+}
+```
+
+Next comes the accessing of the functions from the NavigationBar. This is done
+by the using the syntax, **this.props.[object name]**. Now whenever a button is clicked,
+a function callback to 'App.js' will be called for either *openLogin* or *openRegister*.
+
+```javascript
+//NavigationBar.js
+<div style={{ float: 'right' }}>
+  <Link style={styles.link} to="/profile">{user.name}</Link>
+    <button  id="login"//function callback made to openLogin
+      onClick = {this.props.onLogin}>log in</button>
+
+    <button id ="register"//function callback made to openRegister
+      onClick = {this.props.onRegister} >register</button>
+</div>
+```
+
+After a callback is created, the states of either *showLogin* or *showRegister*
+are set to *true* and the appropriate component can now be rendered upon evaluation. I've handled this through the creation of ternary operators.
+
+```javascript
+<div className = "Modals">
+//NavigationBar.js
+//This reads like an If...else statement.
+//If either state is true, render that component, with its state and setter,
+//passed through. Otherwise, do nothing.
+  {this.state.showLogin ?
+    <Login openModal = {this.state.showLogin}
+      closeModal = {this.closeLogin}/>   : null}
+
+      {this.state.showRegister ?
+        <CreateAccount openModal = {this.state.showRegister}
+          closeModal = {this.closeRegister} />  : null}
+        </div>
+```
+
+Now all that's was left to do is set the *show* and *onHide* objects inside the Modal component, to the objects I've declared from the NaviationBar, and create the
+front-end for each form.
+
+```javascript
+//Login.js - Login screen within a Modal
+<div>
+  <Modal show= {this.props.openModal} onHide={this.props.closeModal}>
+    <Modal.Header closeButton>
+      <Modal.Title>Login </Modal.Title>
+    </Modal.Header>
+    <Modal.Body>
+      <label htmlFor="username">Username
+       <input type = "text" id= "username" ></input>
+      </label>
+      <div>
+        <br/>
+      </div>
+      <label htmlFor="password">Password
+       <input type = "text" id= "password"></input>
+      </label>
+    <div>
+        <br/>
+      </div>
+      <button id= "login"> Login  </button>
+      <button id= "register"> Register  </button>
+    </Modal.Body>
+  </Modal>
+</div>
+//...
+//CreateAccount.js - Registration Form
+<div>
+  <Modal show= {this.props.openModal} onHide={this.props.closeModal}>
+    <Modal.Header closeButton>
+      <Modal.Title>Registration </Modal.Title>
+    </Modal.Header>
+    <Modal.Body>
+      <form id ="register">
+          <label htmlFor="username">Username:
+           <input type = "text" id= "username" ></input>
+          </label>
+          <div>  <br/>  </div>
+          <label htmlFor="password">Password:
+            <input type = "text" id= "password"></input>
+            </label>
+            <div>  <br/></div>
+              <label htmlFor="password">Re-enter
+                Password:
+               <input type = "text" id= "password"></input>
+              </label>
+              <div>   <br/>  </div>
+              <button id= "submit"> Submit  </button>
+              <button id= "clear" > Clear </button>
+      </form>
+    </Modal.Body>
+  </Modal>
+</div>
+```
+Now that I had all of the main ingrediants made, when I ran the project, I was
+sucessfully able to get the login and registration forms to display upon a button click.
+
+![login-page](https://github.com/Rkiouak/stock-quotes-and-recco/login-modal.png)
+
+![register-page](https://github.com/Rkiouak/stock-quotes-and-recco/register-modal.png)
+
+Even though both forms were able to be shown in my local browser, I still had other issues with getting the content of each page to display properly.
+
+#####Getting the Page Views to Display Behind the Modal
+
+I discovered that the reason each page content was not being rendered properly, was because I needed to revise the code, in the 'app.js' file, that handled the routing with React-Router using *IndexRoute*.  It should be noted that originally, this project was designed so that within each main component (*see the [pages](https://github.com/JerJohn15/stock-quotes-and-recco/tree/master/src/js/components/Views/Pages) folder in my project*), a NavigationBar would be rendered along with it. So the following would take place:
+
+![component-navbar](https://github.com/Rkiouak/stock-quotes-and-recco/component-navbar-relationship.emf)
+
+You'll notice, how this process can become repetitive overtime. Fortunately,
+[IndexRoute](https://github.com/reactjs/react-router/blob/latest/docs/guides/IndexRoutes.md) helps resolve this by allowing a child component to be rendered along with its parent.
+
+```javascript
+//app.js - The routing paths
+ReactDOM.render(
+  <Router history = {hashHistory}>
+    <Route path="/" component={App}>//Parent of Home
+      <IndexRoute component = {Home}/>//child of App
+      <Route path="stocks" component={StockList} />//these get rendered through this.props.children
+      <Route path="study" component={StudyTracker} />
+      <Route path = "ExRates" component={ExchangeRates} />
+      </Route>
+
+  </Router>, document.getElementById('root'));
+```
+
+ To get this to work required some design modification. Instead of rendering a navigation bar within each main component, I can have a single component render in the navigation bar and have each of the main components rendered by calling **this.props.children** in my render function.
+
+ ```javascript
+ render() {
+     //props.children extracts all of the child components of App depending on what
+     //the user clicks in the navigation bar
+     var contentView = this.props.children;
+
+     return (
+       <div>
+         <div className ="NavBar">
+           <NavigationBar onLogin = {this.openLogin}
+             onRegister = {this.openRegister}/>
+         </div>
+         <div className = "Modals">
+           {this.state.showLogin ?
+             <Login openModal = {this.state.showLogin}
+               closeModal = {this.closeLogin}/>   : null}
+
+               {this.state.showRegister ?
+                 <CreateAccount openModal = {this.state.showRegister}
+                   closeModal = {this.closeRegister} />  : null}
+                 </div>
+                 <div className = "Content">//render this.props.children here
+                   {contentView}
+                 </div>
+               </div>
+
+             )
+ ```
+
+ So now the rendering process for displaying the navigation bar and each individual page looks like this:
+
+![navbar components revised](https://github.com/Rkiouak/stock-quotes-and-recco/navbar-components(revised).emf)
+
+Having done all this, the first part of my Login / Registration Form feature was now complete!
+To view the demo go [here](http://i.giphy.com/xT0BKmlPnq0sxa0qpa.gif). To download this project ``` git clone https://github.com/JerJohn15/stock-quotes-and-recco```
+
+####References:
+
+**Creating Modals**
+
+[React-Bootstrap's Modals](http://react-bootstrap.github.io/components.html#modals)
+
+**Passing props from Parent to Child**
+
+[Handling Action Events with States in React](http://stackoverflow.com/questions/24502898/show-or-hide-element-in-react-js)
+
+[Thinking in React](http://facebook.github.io/react/docs/thinking-in-react.html)
+
+**Index Routing**
+
+[Layout Page with React-Router](http://stackoverflow.com/questions/33062830/using-react-router-with-a-layout-page-or-multiple-components-per-page)
+
+[Official Index Routing Documentation](https://github.com/reactjs/react-router/blob/latest/docs/guides/IndexRoutes.md)
+
+[Configuration Components](https://github.com/reactjs/react-router/blob/master/docs/API.md#components-1)
