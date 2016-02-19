@@ -2,35 +2,9 @@
 
 ###Part 1
 
-*This wiki section explains how I implemented the first demo of the Login and Registration feature in my forked repository of [stock-quotes-and-recco](https://github.com/JerJohn15/stock-quotes-and-recco).*
+*This wiki section explains how I implemented the first demo of the Login and Registration feature in my forked repository of [stock-quotes-and-recco](https://github.com/JerJohn15/stock-quotes-and-recco).* I plan to release future wiki versions of how I created this, as I progress. 
 
-
-####Coming up with the Idea
-
-For my current task in the *stock-quotes-and-recco* project, I wanted to create a login and registration feature, since the original version has a logout button that alerts the user they have logged out upon clicking the button.
-
-![logout](https://github.com/Rkiouak/stock-quotes-and-recco/logout-button.png)
-
-In the both features, I wanted to include a screen, containing the appropriate forms upon popping up, whenever the user clicks either the login or register buttons:
-
-![modals](https://github.com/Rkiouak/stock-quotes-and-recco/login-modal-v1.emf)
-
-Although I have seen modals all the time when I browse sites, it wasn't until I heard a podcast episode of Hubspot's [UX and Growth Show] (http://austinknight.com/writing/the-death-of-the-popup-and-rise-of-the-modal/), that I had become familiar with the term. After learning what they were, I decided why not implement one in my current project?
-
-Instead of implementing my own, I decided to go ahead and use the 'Modal' component contained within Node JS's [react-bootstrap](http://react-bootstrap.github.io/components.html) package, since bootstrap has already been utilized in the project already.
-
-
-####Designing the Features
-
-
-To incorporate modals into this project, I wanted to create two additional components,
-*Login* and *CreateAccount* that contain the front-end for each screen inside of Bootstrap's
-'Modal' component, in addition to revising the *NavigationBar* component so that it contains a 'login' and 'register' button. With these features included, whenever the user clicks these buttons from the navigation bar, a modal will show with either the Login or Registration forms within their respective components. (*Note These forms should show whenever the user clicks these buttons on any page with the navigation bar present.*)
-
-![design of buttons with components](https://github.com/Rkiouak/stock-quotes-and-recco/buttonClick-Diagram.emf)
-
-
-Here are the locations of the relevant files needed for this feature:
+Here is an overview of the relevant files explained throughout this wiki:
 
 **Project Directory**
 
@@ -50,24 +24,47 @@ src/
 -app.js//routing paths for each component
 ```
 
+####Coming up with the Idea
+
+One of the features I had wanted to attempt to implement within this project was a login and registration feature, where a user can login, with their credentials, or register an account, if they do not have one. I wanted the user to be shown a pop-up with each form upon clicking a 'login' or 'register' button. I got the idea of having a popup since in the original version it includes a logout button that alerts the user they have logged out.
+
+![logout](http://s29.postimg.org/lmcakjyqv/logout_button.png)
+
+Here's a diagram showing the idea of what should happen for each form.
+
+![modals](http://s15.postimg.org/qfm164a0b/login_modal_v1.gif)
+*This diagram shows the display of a popup with a login and registration screen when the user clicks a button.*
+
+Instead of creating a popup, I ended up using something similar, called a modal( I discovered of it's existence upon listening to [this] (http://austinknight.com/writing/the-death-of-the-popup-and-rise-of-the-modal/) podcast.) I also learned that developers within the Node JS community have already implemented Modals, so instead of building my own, I ended up using one of theirs, in particular, React Boostrap;s [Modal](http://react-bootstrap.github.io/components.html#modals) component.
+
+
+####Designing the Features
+
+
+To incorporate modals into this project, I wanted to create two additional components,
+*Login* and *CreateAccount*, that contain the front-end for each screen embedded within  Bootstrap's
+'Modal' component, as well as revise the *NavigationBar* component so that it contains a 'login' and 'register' button. With these features included, whenever the user clicks either button from the navigation bar, a modal will show with the appropriate form generated through their components. (**Note:** These forms should show whenever the user clicks these buttons on any page with the navigation bar present.)
+
+![design of buttons with components](http://s30.postimg.org/t3u4wumup/button_Click_Diagram.gif)
+
+
 #####Designing the Modal and Login/Registration Form
 
-As explained in the official documentation, bootstrap's Modal component contains stub components that handle the action of opening and closing the modal (Modal), the modal header (Modal.Header, Modal.title), the main content displayed (Modal.body) and footer Modal.footer).
+As explained in the [official](http://react-bootstrap.github.io/components.html#modals) documentation, bootstrap's Modal component contains stub components that handle the action of opening and closing the modal (Modal), the modal header (Modal.Header, Modal.title), the main content displayed (Modal.body) and footer Modal.footer).
 
-Given this template I've designed both Login and CreateAccount components as forms which display input fields for entering in a desired Username, and Password, as well as buttons for submitting user information (both forms), clearing all fields from a form (registration feature only), and registering an account (login feature only).
+Given this template I've designed both Login and CreateAccount components as forms which display input fields, for entering in a desired Username and Password, as well as buttons, for submitting user information (both forms), clearing all fields from a form (registration feature only), and registering an account (login feature only).
 
 Below is a prototype design of what each form should look like:
 
-![login-GUI](https://github.com/Rkiouak/stock-quotes-and-recco/Login-Wireframe.emf)
+![login-GUI](http://s15.postimg.org/5bu6yrq97/Login_Wireframe.gif)
 
-![register-GUI](https://github.com/Rkiouak/stock-quotes-and-recco/Registration-Wireframe.emf)
-
+![register-GUI](http://s13.postimg.org/3js6bi1gn/Registration_Wireframe.png)
 
 
 #####Handling Action Events Within the Modal
 
 
-Within the main MODAL component, react-bootstrap has the properties (also known as props), **show** and **onHide** that are used to control the action of the modal opening and closing (see the props table in the Modal section). Upon looking at the documentation, I noticed that  in order for both props to work, it requires a function and a state to be set within both objects. Also, the modals used in each example, only utilize modals from within a single component. Since I wanted to implement modals in a new component when a button is clicked from within a separate one, I needed to figure out if there was a way to pass a component state from one component to another. Fortunately, there exists a way to do this.
+Within the main MODAL component, react-bootstrap has the properties (also known as *props*), **show** and **onHide** that are used to control the action of the modal opening and closing (see the props table in the Modal section). Upon looking at the documentation, I noticed that  in order for both props to work, it requires a function and a state to be set within both objects. Also, the modals used in each example, only utilize modals from within a single component. Since I wanted to implement modals in a new component when a button is clicked from within a separate one, I needed to figure out if there was a way to pass a component state from one component to another. Fortunately, there exists a way to do this.
 
 #####Designing Action Events Within the Modal
 
@@ -82,13 +79,13 @@ to pass the component states that you want to use, from one component to another
 
 So within my project, I first needed to identify the parent and child components:
 
-![Parent-Child-Component-Relationship](https://github.com/Rkiouak/stock-quotes-and-recco/Parent-Child-Component-Relationship.emf)
+![Parent-Child-Component-Relationship](http://s14.postimg.org/xydb4zysx/Parent_Child_Component_Relationship.gif)
 
 The image above, shows the relationship my 'App' component has to its three children: 'NavigationBar', 'Login', and 'CreateAccount'.
 
 Next, I had to figure out where I wanted to implement the main process and how it should function. I took the above steps and tweaked them to fit my project. Observe the following diagram:
 
-![process for handling states](https://github.com/Rkiouak/stock-quotes-and-recco/login-registration-steps.emf)
+![process for handling states](http://s10.postimg.org/njsbatlt5/login_registration_steps.gif)
 
 As the image above shows, I needed to first (1) create states and setter functions, within the App component, then (2) render the  NavigationBar with the setter functions passed through as properties. From there, (3) whenever a user clicks either button from the NavigationBar, I'll need to send a request back to the App component that a button has been clicked and (4) render a Login or CreateAccount component -with a state and function passed through as properties-. Next, I'll need to (5) accept the state request from the App component to open the modal, and finally, (6) send a request back to the App component to close the modal, when the user decides to exit it.
 
@@ -239,9 +236,9 @@ front-end for each form.
 Now that I had all of the main ingrediants made, when I ran the project, I was
 sucessfully able to get the login and registration forms to display upon a button click.
 
-![login-page](https://github.com/Rkiouak/stock-quotes-and-recco/login-modal.png)
+![login-page](http://s23.postimg.org/3tx5waczv/login_modal.gif)
 
-![register-page](https://github.com/Rkiouak/stock-quotes-and-recco/register-modal.png)
+![register-page](http://s21.postimg.org/6bpl9fcav/register_modal.gif)
 
 Even though both forms were able to be shown in my local browser, I still had other issues with getting the content of each page to display properly.
 
@@ -249,7 +246,7 @@ Even though both forms were able to be shown in my local browser, I still had ot
 
 I discovered that the reason each page content was not being rendered properly, was because I needed to revise the code, in the 'app.js' file, that handled the routing with React-Router using *IndexRoute*.  It should be noted that originally, this project was designed so that within each main component (*see the [pages](https://github.com/JerJohn15/stock-quotes-and-recco/tree/master/src/js/components/Views/Pages) folder in my project*), a NavigationBar would be rendered along with it. So the following would take place:
 
-![component-navbar](https://github.com/Rkiouak/stock-quotes-and-recco/component-navbar-relationship.emf)
+![component-navbar](http://s14.postimg.org/kizzjwak1/component_navbar_relationship.gif)
 
 You'll notice, how this process can become repetitive overtime. Fortunately,
 [IndexRoute](https://github.com/reactjs/react-router/blob/latest/docs/guides/IndexRoutes.md) helps resolve this by allowing a child component to be rendered along with its parent.
@@ -301,7 +298,7 @@ ReactDOM.render(
 
  So now the rendering process for displaying the navigation bar and each individual page looks like this:
 
-![navbar components revised](https://github.com/Rkiouak/stock-quotes-and-recco/navbar-components(revised).emf)
+![navbar components revised](http://s9.postimg.org/xotqewmzz/navbar_components_revised.gif)
 
 Having done all this, the first part of my Login / Registration Form feature was now complete!
 To view the demo go [here](http://i.giphy.com/xT0BKmlPnq0sxa0qpa.gif). To download this project ``` git clone https://github.com/JerJohn15/stock-quotes-and-recco```
