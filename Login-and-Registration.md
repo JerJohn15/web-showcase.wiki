@@ -2,7 +2,7 @@
 
 ###Part 1
 
-*This wiki section explains how I implemented the first demo of the Login and Registration feature in my forked repository of [stock-quotes-and-recco](https://github.com/JerJohn15/stock-quotes-and-recco).* I plan to release future wiki versions of how I created this, as I progress. 
+*This wiki section explains how I implemented the first demo of the Login and Registration feature in my forked repository of [stock-quotes-and-recco](https://github.com/JerJohn15/stock-quotes-and-recco).* I plan to release future wiki versions of how I created this, as I progress.
 
 Here is an overview of the relevant files explained throughout this wiki:
 
@@ -21,7 +21,7 @@ src/
 --------Home.js//the home page
 --App.js//Backend for rendering each page
 --NavigationBar.js//Navigation Bar for navigating each page
--app.js//routing paths for each component
+-Routes.js//routing paths for each component
 ```
 
 ####Coming up with the Idea
@@ -244,7 +244,7 @@ Even though both forms were able to be shown in my local browser, I still had ot
 
 #####Getting the Page Views to Display Behind the Modal
 
-I discovered that the reason each page content was not being rendered properly, was because I needed to revise the code, in the 'app.js' file, that handled the routing with React-Router using *IndexRoute*.  It should be noted that originally, this project was designed so that within each main component (*see the [pages](https://github.com/JerJohn15/stock-quotes-and-recco/tree/master/src/js/components/Views/Pages) folder in my project*), a NavigationBar would be rendered along with it. So the following would take place:
+I discovered that the reason each page content was not being rendered properly, was because I needed to revise the code, in the 'Routes.js' file, that handled the routing with React-Router using *IndexRoute*.  It should be noted that originally, this project was designed so that within each main component (*see the [pages](https://github.com/JerJohn15/stock-quotes-and-recco/tree/master/src/js/components/Views/Pages) folder in my project*), a NavigationBar would be rendered along with it. So the following would take place:
 
 ![component-navbar](http://s14.postimg.org/kizzjwak1/component_navbar_relationship.gif)
 
@@ -252,7 +252,7 @@ You'll notice, how this process can become repetitive overtime. Fortunately,
 [IndexRoute](https://github.com/reactjs/react-router/blob/latest/docs/guides/IndexRoutes.md) helps resolve this by allowing a child component to be rendered along with its parent.
 
 ```javascript
-//app.js - The routing paths
+//Routes.js - The routing paths
 ReactDOM.render(
   <Router history = {hashHistory}>
     <Route path="/" component={App}>//Parent of Home
