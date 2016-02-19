@@ -303,6 +303,12 @@ ReactDOM.render(
 Having done all this, the first part of my Login / Registration Form feature was now complete!
 To view the demo go [here](http://i.giphy.com/xT0BKmlPnq0sxa0qpa.gif). To download this project ``` git clone https://github.com/JerJohn15/stock-quotes-and-recco```
 
+###Conclusion
+
+While building this demo, I learned what Modals are and how to use them in React. I also learned how to use states to handle transitions with opening and closing windows as well as techniques for displaying views for multiple pages within a single component, using React-Router. 
+
+It should be noted that using multiple states and setter functions to handle the action events of button clicking is not the best way to design this feature in the long run (*Imagine if there were other features which require states, like a Chatroom or live video feed*). If this project were to become a real product, I would probably need to adopt [flux](https://www.npmjs.com/package/flux) or [redux](http://redux.js.org/), which is built to handle numerous states. In the future, I will probably utilize such packages. 
+
 ####References:
 
 **Creating Modals**
