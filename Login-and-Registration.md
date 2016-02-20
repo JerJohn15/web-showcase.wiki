@@ -26,7 +26,7 @@ src/
 
 ####Coming up with the Idea
 
-One of the features I had wanted to attempt to implement within this project was a login and registration feature, where a user can login, with their credentials, or register an account, if they do not have one. I wanted the user to be shown a pop-up with each form upon clicking a 'login' or 'register' button. I got the idea of having a popup since in the original version it includes a logout button that alerts the user they have logged out.
+One of the features I had wanted to attempt to implement within this project was a user and registration form, where a user can login, with their credentials, or register an account, if they do not have an existing one. I wanted to include two buttons: 'login' and 'register', where, upon clicking, would open up each form via a pop-up. The idea for the popup was due to the original repository having a logout button, alerting the user that they have logged out of the site.
 
 ![logout](http://s29.postimg.org/lmcakjyqv/logout_button.png)
 
