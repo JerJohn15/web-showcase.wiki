@@ -26,16 +26,13 @@ src/
 
 ####Coming up with the Idea
 
-One of the features I had wanted to attempt to implement within this project was a user and registration form, where a user can login, with their credentials, or register an account, if they do not have an existing one. I wanted to include two buttons: 'login' and 'register', where, upon clicking, would open up each form via a pop-up. The idea for the popup was due to the original repository having a logout button, alerting the user that they have logged out of the site.
-
-![logout](http://s29.postimg.org/lmcakjyqv/logout_button.png)
-
-Here's a diagram showing the idea of what should happen for each form.
+One of the features I had wanted to implement within this project was a Login and Registration form, where a user can login, with their credentials, or register an account, if they do not have an existing one. I wanted to include two buttons: 'login' and 'register', where, upon clicking, would open up each form by way of popup (see diagram below). The idea for the popup was due to the original repository having a logout button, alerting the user that they have logged out of the site.
 
 ![modals](http://s22.postimg.org/8eiqn3ugh/component_modal_design.jpg)
 
+![logout](http://s29.postimg.org/lmcakjyqv/logout_button.png)
 
-Instead of creating a popup, I ended up using something similar, called a modal( I discovered of it's existence upon listening to [this] (http://austinknight.com/writing/the-death-of-the-popup-and-rise-of-the-modal/) podcast.) I also learned that developers within the Node JS community have already implemented Modals, so instead of building my own, I ended up using one of theirs, in particular, React Boostrap;s [Modal](http://react-bootstrap.github.io/components.html#modals) component.
+Instead of implementing a popup, I decided to go with a Modal (I learned about them by listening to an episode of the [UX and Growth] (http://austinknight.com/writing/the-death-of-the-popup-and-rise-of-the-modal/) podcast). Rather than create my own, I used the  [Modal](http://react-bootstrap.github.io/components.html#modals) component from Node JS's 'React Boostrap' package.
 
 
 ####Designing the Features
@@ -83,7 +80,7 @@ So within my project, I first needed to identify the parent and child components
 
 The image above, shows the relationship my 'App' component has to its three children: 'NavigationBar', 'Login', and 'CreateAccount'.
 
-Next, I had to figure out where I wanted to implement the main process and how it should function. I took the above steps and tweaked them to fit my project. Observe the following diagram:
+Next, I had to figure out where I wanted to implement the main process and how it should function. I took the above steps and tweaked them to fit my project. 
 
 ![process for handling states](http://s27.postimg.org/6ue5gzh6b/state_steps.jpg)
 
@@ -176,8 +173,7 @@ are set to *true* and the appropriate component can now be rendered upon evaluat
         </div>
 ```
 
-Now all that's was left to do is set the *show* and *onHide* objects inside the Modal component, to the objects I've declared from the NaviationBar, and create the
-front-end for each form.
+Now all that's was left to do is set the *show* and *onHide* objects inside the Modal component, to the objects I've declared from the NaviationBar, and create the front-end for each form.
 
 ```javascript
 //Login.js - Login screen within a Modal
@@ -240,16 +236,13 @@ sucessfully able to get the login and registration forms to display upon a butto
 
 ![register-page](http://s21.postimg.org/6bpl9fcav/register_modal.gif)
 
-Even though both forms were able to be shown in my local browser, I still had other issues with getting the content of each page to display properly.
-
 #####Getting the Page Views to Display Behind the Modal
 
-I discovered that the reason each page content was not being rendered properly, was because I needed to revise the code, in the 'Routes.js' file, that handled the routing with React-Router using *IndexRoute*.  It should be noted that originally, this project was designed so that within each main component (*see the [pages](https://github.com/JerJohn15/stock-quotes-and-recco/tree/master/src/js/components/Views/Pages) folder in my project*), a NavigationBar would be rendered along with it. So the following would take place:
+Originally, this project was designed so that within each main component (*see the [pages](https://github.com/JerJohn15/stock-quotes-and-recco/tree/master/src/js/components/Views/Pages) folder in my project*), a NavigationBar would be rendered along with it. So the following would take place:
 
 ![component-navbar](http://s13.postimg.org/6b7telv8n/nav_component_relationships.jpg)
 
-You'll notice, how this process can become repetitive overtime. Fortunately,
-[IndexRoute](https://github.com/reactjs/react-router/blob/latest/docs/guides/IndexRoutes.md) helps resolve this by allowing a child component to be rendered along with its parent.
+You'll notice, how this process can become repetitive overtime. To resolve this, I had to re-think how the design of each view should be handled. Through research, I concluded that instead of rendering the Navigation Bar within each page, I should have one component, App, maintain the view of the Navigation Bar, and each component page. This required the use of React-Router's *Index Route* method, and the property, **this.props.children**. [IndexRoute](https://github.com/reactjs/react-router/blob/latest/docs/guides/IndexRoutes.md) allows a child component to be rendered along with its parent, so in the following code snippet the child component, Home, gets rendered with its parent, App.
 
 ```javascript
 //Routes.js - The routing paths
@@ -265,7 +258,8 @@ ReactDOM.render(
   </Router>, document.getElementById('root'));
 ```
 
- To get this to work required some design modification. Instead of rendering a navigation bar within each main component, I can have a single component render in the navigation bar and have each of the main components rendered by calling **this.props.children** in my render function.
+Now in order to access each page view from the App component, I needed to use **this.props.children** in my render method,  like so:
+
 
  ```javascript
  render() {
@@ -296,11 +290,12 @@ ReactDOM.render(
              )
  ```
 
- So now the rendering process for displaying the navigation bar and each individual page looks like this:
+So now whenever I click a button in the Navigation bar, each page gets rendered in my App component, through **this.props.children**, with the NavigationBar component, as a header. The design of the rendering process can now by updated to the following diagram:
 
 ![navbar components revised](http://s23.postimg.org/jzl8ts163/nav_components.jpg)
 
-Having done all this, the first part of my Login / Registration Form feature was now complete!
+
+Having done all this, I was successfully able to finish the  Login / Registration Form feature!
 To view the demo go [here](http://i.giphy.com/xT0BKmlPnq0sxa0qpa.gif). To download this project ``` git clone https://github.com/JerJohn15/stock-quotes-and-recco```
 
 ###Conclusion
