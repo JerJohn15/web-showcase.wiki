@@ -2,7 +2,7 @@
 
 ###Part 1
 
-*This wiki section explains how I implemented the first demo of the Login and Registration feature in my forked repository of [stock-quotes-and-recco](https://github.com/JerJohn15/stock-quotes-and-recco).* I plan to release future wiki versions of how I created this, as I progress.
+*This wiki section explains how I implemented the first demo of the Login and Registration feature in my forked repository of [stock-quotes-and-recco](https://github.com/JerJohn15/stock-quotes-and-recco).* 
 
 Here is an overview of the relevant files explained throughout this wiki:
 
