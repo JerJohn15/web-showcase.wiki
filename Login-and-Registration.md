@@ -32,8 +32,8 @@ One of the features I had wanted to attempt to implement within this project was
 
 Here's a diagram showing the idea of what should happen for each form.
 
-![modals](http://s15.postimg.org/qfm164a0b/login_modal_v1.gif)
-*This diagram shows the display of a popup with a login and registration screen when the user clicks a button.*
+![modals](http://s22.postimg.org/8eiqn3ugh/component_modal_design.jpg)
+
 
 Instead of creating a popup, I ended up using something similar, called a modal( I discovered of it's existence upon listening to [this] (http://austinknight.com/writing/the-death-of-the-popup-and-rise-of-the-modal/) podcast.) I also learned that developers within the Node JS community have already implemented Modals, so instead of building my own, I ended up using one of theirs, in particular, React Boostrap;s [Modal](http://react-bootstrap.github.io/components.html#modals) component.
 
@@ -45,7 +45,7 @@ To incorporate modals into this project, I wanted to create two additional compo
 *Login* and *CreateAccount*, that contain the front-end for each screen embedded within  Bootstrap's
 'Modal' component, as well as revise the *NavigationBar* component so that it contains a 'login' and 'register' button. With these features included, whenever the user clicks either button from the navigation bar, a modal will show with the appropriate form generated through their components. (**Note:** These forms should show whenever the user clicks these buttons on any page with the navigation bar present.)
 
-![design of buttons with components](http://s30.postimg.org/t3u4wumup/button_Click_Diagram.gif)
+![design of buttons with components](http://s21.postimg.org/6vfq4q11z/component_modal_original.jpg)
 
 
 #####Designing the Modal and Login/Registration Form
@@ -56,9 +56,9 @@ Given this template I've designed both Login and CreateAccount components as for
 
 Below is a prototype design of what each form should look like:
 
-![login-GUI](http://s15.postimg.org/5bu6yrq97/Login_Wireframe.gif)
+![login-GUI](http://s17.postimg.org/uz7s49jnz/login_wireframe.jpg)
 
-![register-GUI](http://s13.postimg.org/3js6bi1gn/Registration_Wireframe.png)
+![register-GUI](http://s14.postimg.org/75ivk2tkx/register_wireframe.jpg)
 
 
 #####Handling Action Events Within the Modal
@@ -79,13 +79,13 @@ to pass the component states that you want to use, from one component to another
 
 So within my project, I first needed to identify the parent and child components:
 
-![Parent-Child-Component-Relationship](http://s14.postimg.org/xydb4zysx/Parent_Child_Component_Relationship.gif)
+![Parent-Child-Component-Relationship](http://s12.postimg.org/k8nbyx7p9/parent_child_relationship.jpg)
 
 The image above, shows the relationship my 'App' component has to its three children: 'NavigationBar', 'Login', and 'CreateAccount'.
 
 Next, I had to figure out where I wanted to implement the main process and how it should function. I took the above steps and tweaked them to fit my project. Observe the following diagram:
 
-![process for handling states](http://s10.postimg.org/njsbatlt5/login_registration_steps.gif)
+![process for handling states](http://s27.postimg.org/6ue5gzh6b/state_steps.jpg)
 
 As the image above shows, I needed to first (1) create states and setter functions, within the App component, then (2) render the  NavigationBar with the setter functions passed through as properties. From there, (3) whenever a user clicks either button from the NavigationBar, I'll need to send a request back to the App component that a button has been clicked and (4) render a Login or CreateAccount component -with a state and function passed through as properties-. Next, I'll need to (5) accept the state request from the App component to open the modal, and finally, (6) send a request back to the App component to close the modal, when the user decides to exit it.
 
@@ -246,7 +246,7 @@ Even though both forms were able to be shown in my local browser, I still had ot
 
 I discovered that the reason each page content was not being rendered properly, was because I needed to revise the code, in the 'Routes.js' file, that handled the routing with React-Router using *IndexRoute*.  It should be noted that originally, this project was designed so that within each main component (*see the [pages](https://github.com/JerJohn15/stock-quotes-and-recco/tree/master/src/js/components/Views/Pages) folder in my project*), a NavigationBar would be rendered along with it. So the following would take place:
 
-![component-navbar](http://s14.postimg.org/kizzjwak1/component_navbar_relationship.gif)
+![component-navbar](http://s13.postimg.org/6b7telv8n/nav_component_relationships.jpg)
 
 You'll notice, how this process can become repetitive overtime. Fortunately,
 [IndexRoute](https://github.com/reactjs/react-router/blob/latest/docs/guides/IndexRoutes.md) helps resolve this by allowing a child component to be rendered along with its parent.
@@ -298,7 +298,7 @@ ReactDOM.render(
 
  So now the rendering process for displaying the navigation bar and each individual page looks like this:
 
-![navbar components revised](http://s9.postimg.org/xotqewmzz/navbar_components_revised.gif)
+![navbar components revised](http://s23.postimg.org/jzl8ts163/nav_components.jpg)
 
 Having done all this, the first part of my Login / Registration Form feature was now complete!
 To view the demo go [here](http://i.giphy.com/xT0BKmlPnq0sxa0qpa.gif). To download this project ``` git clone https://github.com/JerJohn15/stock-quotes-and-recco```
