@@ -8,11 +8,7 @@ These tests were conducted using the [Mocha](https://www.npmjs.com/package/mocha
 
 ##Scope
 
-
 ###General
-
-Describe what is being tested here (all functions of product, existing interfaces,
-integration of all functions)
 
 The tests which I have created can be broken down into two categories: component
 and server tests. The component test, covers all of the tests which will be performed within the component, while the server test performs tests while it has a connection to the server.
@@ -31,6 +27,7 @@ The following is a list of how I planned on implementing both the Exchange Rate 
 **Note**: Where I insert the use of the word "Check", I am referring to the creation of an assertion.
 
 **Open Exchange Rates Test**
+
 a. Create a description for describing the test criteria.
 
 1. Open a connection to the Open Exchange Rates API link
@@ -41,12 +38,17 @@ a. Create a description for describing the test criteria.
 
 4. Check if 'EUR', 'JPY', and 'GBP' are contained within the JSON array.
 
-**Exchange Rates Test**
+
+
+**Exchange Rates Tests**
+
 a. Create a description for describing the existence of the Exchange Rates component.
 
 1. Render the Exchange Rates component.
 
 2. Check if the Exchange Rates component exists.
+
+
 
 b. Create a description for describing the existence of a select menu and all choices within it (including the default null value).
 
@@ -56,6 +58,8 @@ b. Create a description for describing the existence of a select menu and all ch
 
 4. Check if **select** and each **option** tag exists.
 
+
+
 c. Create a description for describing the name of the values found within the selection menu.
 
 1. Find all rendered DOM components with the **option** tag.  
@@ -64,11 +68,15 @@ c. Create a description for describing the name of the values found within the s
 
 3. Check that the simulated value matches the value searched for.
 
+
+
 d. Create a description for describing the existence of both input fields.
 
 1. Search for all **Input** field tags.
 
 2. Check that these found input tags exist.
+
+
 
 e. Create a description for describing the recorded value of an inputted US currency.
 
@@ -79,6 +87,8 @@ e. Create a description for describing the recorded value of an inputted US curr
 3. Simulate the value inside of the **Input** field.
 
 4. Check if the simulated value is equal to the specific value found within the array.
+
+
 
 f. Create a description for describing that the converted currency is a number.
 
@@ -99,12 +109,19 @@ f. Create a description for describing that the converted currency is a number.
 To perform these tests requires some knowledge of the Node JS package manager, JavaScript, and assertions. Other knowledge required includes the ability to troubleshoot and configure software.
 
 Other than having Node JS, one needs to install the following Node packages:
--[Mocha](https://www.npmjs.com/package/mocha)
--JS Dom
--Expect
--react-addons-test-utils
--react
--React DOM
+
+- Mocha
+
+- JS Dom
+
+- Expect
+
+- react-addons-test-utils
+
+- react
+
+- React DOM
+
 - Babel Core (this is Babel 6)
 
 **Note:** Mocha by default does not contain DOM support when testing components, so
