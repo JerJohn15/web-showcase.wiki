@@ -2,6 +2,8 @@
 
 ###Part 1
 
+**Update:** There have been some updates to the project since the v2.1 Release. To download the original file, [go here](http://www.megafileupload.com/apoF/v2.0stock-quotes-and-recco-master.zip)
+
 *This wiki section explains how I implemented the first demo of the Login and Registration feature in my forked repository of [stock-quotes-and-recco](https://github.com/JerJohn15/stock-quotes-and-recco).* 
 
 Here is an overview of the relevant files explained throughout this wiki:
@@ -296,7 +298,7 @@ So now whenever I click a button in the Navigation bar, each page gets rendered 
 
 
 Having done all this, I was successfully able to finish the  Login / Registration Form feature!
-To view the demo go [here](http://i.giphy.com/xT0BKmlPnq0sxa0qpa.gif). To download this project ``` git clone https://github.com/JerJohn15/stock-quotes-and-recco```
+To view the demo go [here](http://i.giphy.com/xT0BKmlPnq0sxa0qpa.gif). To download this project [go here](	http://www.megafileupload.com/apoF/v2.0stock-quotes-and-recco-master.zip) 
 
 ###Conclusion
 
