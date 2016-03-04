@@ -58,7 +58,7 @@ b. Create a description for describing the existence of a select menu and all ch
 
 2. Find all rendered DOM components with the **option** tag.  
 
-4. Check if **select** and each **option** tag exists.
+3. Check if **select** and each **option** tag exists.
 
 
 
@@ -104,9 +104,9 @@ f. Create a description for describing that the converted currency is a number.
 
 **Automated Tests**
 
-1. Using a BEFORE hook, create an instance of the driver and set the settings for, the browser being test (FireFox), as well as the local server.
+*  Using a BEFORE hook, create an instance of the driver and set the settings for, the browser being test (FireFox), as well as the local server.
 
-2. Using a AFTER hook, set the settings for closing the browser driver.
+*  Using a AFTER hook, set the settings for closing the browser driver.
 
 **Note:** Both these will be created before each individual tests.
 
@@ -123,7 +123,7 @@ a. Create a description for describing that the Home Page should be navigated to
 
 b. Create a description for checking the Navigation Bar.
 
-1. Search for the **<div>** with the className **NavBar**.
+1. Search for the div with the className **NavBar**.
 
 2. Check that the Navigation Bar header exists.
 
@@ -156,6 +156,7 @@ c. Create a description for navigating to the Study Tracker Page.
 
 2. Check that Study Page exists.
 
+
 C. Create a description for describing the Study Tracker Page Tests.
 
 a. Create a description for checking an existing button.
@@ -182,7 +183,7 @@ b. Create a description for navigating back to the Home Page.
 2. Check that title page exists.
 
 
-4. Close server connection.
+* Close server connection.
 
 ##Testing Strategy
 
