@@ -15,7 +15,7 @@ Here are the specific features I plan on implementing it in:
 
 **Note:** When the user selects a currency from the drop-down menu, the conversion will take place and display the output inside of the second input field.
 
-As far as tools go, I plan on using: money js and accounting js, for converting the currency and formatting the money. The API I would like to use is Yahoo's Financing API, which is free to access its data. I also plan on using Flux to manage the states of my components.
+As far as tools go, I plan on using: money js and accounting js, for converting the currency and formatting the money. The API I would like to use is Open Exchange Rates API, which is free to access its data. 
 
 ###Login / Registration Form
 
