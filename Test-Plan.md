@@ -24,7 +24,7 @@ The automated tests cover  unit tests that are performed when the local server h
 
 ###Tactics
 
-Each Test currently follows this criteria:
+Each test currently follows this criteria:
 
 **For Unit Tests for the server**
 
@@ -93,23 +93,23 @@ Test Case(s) | Steps | Expected Results | Status (Pass/Fail)
 --------------|-------|------------------|-------
 **Test Case** | **1.0 Retrieve Exchange Rates from API** |
 1) | Navigate to the Open Exchange Rates API link |
-2) | Check that USD dollar value is found. | The base value of 1 dollar. | Pass
-3) | Check that Euro dollar value is found. | The European exchange rate value. | Pass
-4) | Check that Japanese Yuan dollar value is found. | The Japanese Yuan exchange rate  value. | Pass
-5) | Check that British Pound dollar value is found. | The British Pound exchange rate value. | Pass
+2) | Check that USD dollar value is found. | The base value of 1 dollar. | **Pass**
+3) | Check that Euro dollar value is found. | The European exchange rate value. | **Pass**
+4) | Check that Japanese Yuan dollar value is found. | The Japanese Yuan exchange rate  value. | **Pass**
+5) | Check that British Pound dollar value is found. | The British Pound exchange rate value. | **Pass**
 
 **Exchange Rates Tests(from ComponentsTest)**
 
 Test Case(s) | Steps | Expected Results | Status (Pass/Fail)
 --------------|-------|------------------|-------
 **Test Case** | **2.0 Exchange Rates Component Tests** |
-1) | Check for a rendered Exchange Rates component | An existing  'Exchange Rates' component. | Pass
-2) | Check for a selection menu | An existing selection menu. | Pass
-3) | Check that the selection menu has four options | The length of the selection menu's choices is four. (empty, EUR, JPY, BPD) | Pass
-4) | Check that the values of the drop-down menu are: EUR, GBP, and JPY. | Each foreign currency value should be found. | Pass
-5) | Search for two input fields | Both input fields should be detected | Pass
-6) | Check that a US Currency value has been entered in the first input field | The sample number should be detected as being entered within the input field. | Pass
-7) | Check that a converted currency value is a number | The sample converted currency value, in the second input field, should be a number value. | Pass
+1) | Check for a rendered Exchange Rates component | An existing  'Exchange Rates' component. | **Pass**
+2) | Check for a selection menu | An existing selection menu. | **Pass**
+3) | Check that the selection menu has four options | The length of the selection menu's choices is four. (empty, EUR, JPY, BPD) | **Pass**
+4) | Check that the values of the drop-down menu are: EUR, GBP, and JPY. | Each foreign currency value should be found. | **Pass**
+5) | Search for two input fields | Both input fields should be detected | **Pass**
+6) | Check that a US Currency value has been entered in the first input field | The sample number should be detected as being entered within the input field. | **Pass**
+7) | Check that a converted currency value is a number | The sample converted currency value, in the second input field, should be a number value. | **Pass**
 
 
 **Automated Tests (from autoTests)**
@@ -117,23 +117,23 @@ Test Case(s) | Steps | Expected Results | Status (Pass/Fail)
 Test Case(s) | Steps | Expected Results | Status (Pass/Fail)
 --------------|-------|------------------|-------
 **Test Case** | **3.0 Connecting to the Home Page** |
-1) | Search for the Home Page Title. | The home page should exist by detecting it's page title "Stock Quotes and Recco Toy App" | Pass
-2) | Search for the Navigation Bar header | The navigation bar header should exist by locating its div classname, NavBar. | Pass
-3) | Navigate to StocksPage by clicking on link, StockPage, and checking for Stocks classname. | The mouse should click on the StocksPage link, in the navigation bar, and redirect to the StocksPage. This is verified by finding its div className, 'Stocks'. | Pass
+1) | Search for the Home Page Title. | The home page should exist by detecting it's page title "Stock Quotes and Recco Toy App" | **Pass**
+2) | Search for the Navigation Bar header | The navigation bar header should exist by locating its div classname, NavBar. | **Pass**
+3) | Navigate to StocksPage by clicking on link, StockPage, and checking for Stocks classname. | The mouse should click on the StocksPage link, in the navigation bar, and redirect to the StocksPage. This is verified by finding its div className, 'Stocks'. | **Pass**
 **Test Case** | **4.0 Stock List Page** |
-1) | Check for StockList Page title | The page title for the StockList page should be detected. | Pass
-2) | Search for an input field by its tag ID. | A input field should be detected on the page. | Pass
-3) | Search for a button by its tag ID. | A button should be detected on the page. | Pass
-4) | Search for all stock options by its tag ID. | All stocks should be detected on the page. | Pass
-5) | Navigate to the Study Page by clicking on its link and checking for its page title. | The mouse should click on the Study Page link in the navigation bar and find the Study Page  title by its className, "Study Tracker". | Pass
+1) | Check for StockList Page title | The page title for the StockList page should be detected. | **Pass**
+2) | Search for an input field by its tag ID. | A input field should be detected on the page. | **Pass**
+3) | Search for a button by its tag ID. | A button should be detected on the page. | **Pass**
+4) | Search for all stock options by its tag ID. | All stocks should be detected on the page. | **Pass**
+5) | Navigate to the Study Page by clicking on its link and checking for its page title. | The mouse should click on the Study Page link in the navigation bar and find the Study Page  title by its className, "Study Tracker". | **Pass**
 **Test Case** | **5.0 Study Page** |
-1) | Find a button by searching its tag ID. | The button on the page should be found. | Pass
-2) | Navigate to the Exchange Rates Page by clicking on its link and checking for it's title. | The mouse should find the link for the Currency Converter page, and click it. After the page has been navigated to, its page title should be found. | Pass
+1) | Find a button by searching its tag ID. | The button on the page should be found. | **Pass**
+2) | Navigate to the Exchange Rates Page by clicking on its link and checking for it's title. | The mouse should find the link for the Currency Converter page, and click it. After the page has been navigated to, its page title should be found. | **Pass**
 **Test Case** | **6.0 Exchange Rates Page** |
-1) | Search for a selection menu by its tag id | The selection menu should be found | Pass
-2) | Search for an input field for US currency by its tag id | The first input field should be found. | Pass
-3) | Search for an input field for foreign currency by its tag id | The second input should be found. | Pass
-4) | Navigate back to the Home Page by clicking on its link and checking for its title | The mouse should find and click the link to go to the homepage. After redirecting to the homepage, the 'Stock Quotes and Recco Toy App' page title should be detected. | Pass
+1) | Search for a selection menu by its tag id | The selection menu should be found | **Pass**
+2) | Search for an input field for US currency by its tag id | The first input field should be found. | **Pass**
+3) | Search for an input field for foreign currency by its tag id | The second input should be found. | **Pass**
+4) | Navigate back to the Home Page by clicking on its link and checking for its title | The mouse should find and click the link to go to the homepage. After redirecting to the homepage, the 'Stock Quotes and Recco Toy App' page title should be detected. | **Pass**
 
 
 ###Demo
