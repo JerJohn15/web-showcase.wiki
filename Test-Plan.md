@@ -2,7 +2,7 @@
 
 ##Introduction
 
-This is a test plan for the Stock-Quotes-and-Recco project. As of now, it only covers testing conducted by the author, Jeremiah Johnson, but this could change in the near future. Both white and black box testing techniques are demonstrated here. The tests being performed currently are unit tests for the "Exchange Rates" component (within *ComponentsTest.js* in the *test* folder)  as well as data from the Open Exchange Rates API (in *serverTest.js*). I have categorized these tests as "component",  "server", and "automated" tests.
+This is a test plan for the Stock-Quotes-and-Recco project. As of now, it only covers testing conducted by the author, Jeremiah Johnson, but this could change in the near future. The tests being performed currently are unit tests for the "Exchange Rates" component (within *ComponentsTest.js* in the *test* folder)  as well as data from the Open Exchange Rates API (in *serverTest.js*). I have categorized these tests as "component",  "server", and "automated" tests.
 
 These tests were conducted using the [Mocha](https://www.npmjs.com/package/mocha), and [selenium webdriver](https://www.npmjs.com/package/selenium-webdriver) packages from the [Node JS](https://nodejs.org/en/) package manager.   
 
@@ -13,176 +13,45 @@ These tests were conducted using the [Mocha](https://www.npmjs.com/package/mocha
 The tests which I have created can be broken down into the categories: component,
 server, and automated tests. The component test, covers all of the tests which will be performed within the component, the server test performs tests while it has a connection to the server, and the automated tests generate tests that will cover component tests from the local host server.
 
-The 'Exchange Rates' component, is the only component being tested (in the componentsTest file) as of the current writing of this test plan. The goal of it is to convert a user-inputted currency from US dollars to its evaluate foreign currency. It contains the following features:
+The 'Exchange Rates' component, is the only component being tested (in the componentsTest file) as of the current writing of this test plan. The goal of it is to convert a user-inputted currency, from US dollars, to its equivalent foreign currency. It contains the following features:
 
 - Two Input Fields (for entering in a US currency and displaying the converted output)
 - A Select Option (for choosing a foreign currency)
 
 The single server test being conducted is for validating the exchange rates data collected from the 'Open Exchange Rates' API. These include the base currency (USD) and each of the foreign currency values - European Euro (Euro), British Pound (BPD), and Japanese Yuan (Yuan) -.
 
-The automated tests cover  unit tests that are performed when the local server has been connected. These include the ability to navigate to the Home page and each other page as displayed in the Navigation Bar header. The login and registration forms are not being tested at the moment.
+The automated tests cover  unit tests that are performed when the local server has been connected. These include the ability to navigate to the Home page and every other page as displayed in the Navigation Bar header. The login and registration forms have been left out of this testing process.
 
 ###Tactics
 
-The following is a list of how I planned on implementing each test:
+Each Test currently follows this criteria:
 
-**Note**: Where I insert the use of the word "Check", I am referring to the creation of an assertion.
+**For Unit Tests for the server**
 
-**Open Exchange Rates Test**
+1) Open a connection to the server
 
-a. Create a description for describing the test criteria.
+2) Retrieve the data from the server
 
-1. Open a connection to the Open Exchange Rates API link
+3) Verify the contents of the retrieved data
 
-2. Retrieve all of the data from the API link.
+**For Unit Tests with Mocha + JSDOM**
 
-3. Check if 'USD' value is contained within the JSON array.
+1) Render a component
 
-4. Check if 'EUR', 'JPY', and 'GBP' are contained within the JSON array.
+2) Find existing data
 
+3) Verify the contents of this existing data
 
 
-**Exchange Rates Tests**
+**For Unit Tests with Selenium Web Driver**
 
-a. Create a description for describing the existence of the Exchange Rates component.
+1) Navigate to a page
 
-1. Render the Exchange Rates component.
+2) Check for existing fields on page
 
-2. Check if the Exchange Rates component exists.
+3) Perform action sequences
 
-
-
-b. Create a description for describing the existence of a select menu and all choices within it (including the default null value).
-
-1. Find the rendered DOM component with the **select** tag.
-
-2. Find all rendered DOM components with the **option** tag.  
-
-4. Check if **select** and each **option** tag exists.
-
-
-
-c. Create a description for describing the name of the values found within the selection menu.
-
-1. Find all rendered DOM components with the **option** tag.  
-
-2. Search for each foreign rate name, set the value of each rate in a variable, and simulate a DOM action event for this value.
-
-3. Check that the simulated value matches the value searched for.
-
-
-
-d. Create a description for describing the existence of both input fields.
-
-1. Search for all **Input** field tags.
-
-2. Check that these found input tags exist.
-
-
-
-e. Create a description for describing the recorded value of an inputted US currency.
-
-1. Search for all **Input** field tags.
-
-2. Retrieve the first input field and check for a specific value within the array.
-
-3. Simulate the value inside of the **Input** field.
-
-4. Check if the simulated value is equal to the specific value found within the array.
-
-
-
-f. Create a description for describing that the converted currency is a number.
-
-1. Search for all **Input** field tags.
-
-2.  Retrieve the first input field and check for a specific value within the array.
-
-3. Simulate the value inside of the **Input** field.
-
-4. Check if the simulated value is not a string.
-
-**Automated Tests**
-
-1. Using a BEFORE hook, create an instance of the driver and set the settings for, the browser being test (FireFox), as well as the local server.
-
-2. Using a AFTER hook, set the settings for closing the browser driver.
-
-**Note:** Both these will be created before each individual tests.
-
-3. Perform Unit Tests
-
-A. Create a description for describing the Home Page Tests.
-
-
-a. Create a description for describing that the Home Page should be navigated to.
-
-1. Search for the title of the Home Page.
-
-2. Check that page title exists.
-
-b. Create a description for checking the Navigation Bar.
-
-1. Search for the **<div>** with the className **NavBar**.
-
-2. Check that the Navigation Bar header exists.
-
-c. Create a description for navigating to the Stock List page.
-
-1. Search for the **StockPage** className in React-Router's  **link** tag.
-
-2. Check that the Stock Page has been navigated to.
-
-
-
-B. Create a description for describing the Stock List Page Tests.
-
-
-a. Create a description for describing that the Stock List Page should have a title.
-
-1. Search for title with Stock List.
-
-2. Check that the page title exists.
-
-
-b. Create a description for an existing input field, button, and stocks.
-
-1. Check that an input field, and buttons exist.
-
-
-c. Create a description for navigating to the Study Tracker Page.
-
-1. Search for the **StudyPage** className in React-Router's  **link** tag.
-
-2. Check that Study Page exists.
-
-C. Create a description for describing the Study Tracker Page Tests.
-
-a. Create a description for checking an existing button.
-
-1. Check that a button exists.
-
-b. Create a description for navigating to the Currency Converter Page.
-
-1. Search for the ExRatesPage className in React-Router's **link** tag.
-
-2. Check that Currency Converter title exists.
-
-
-D. Create a description for describing the Currency Converter Page Tests.
-
-a. Create a description for describing the rendered menu and input fields.
-
-1. Check that selection menu and input fields exists.
-
-b. Create a description for navigating back to the Home Page.
-
-1. Search for HomePage link.
-
-2. Check that title page exists.
-
-
-4. Close server connection.
+Examples are in the following sections.
 
 ##Testing Strategy
 
@@ -190,7 +59,7 @@ b. Create a description for navigating back to the Home Page.
 
 ####Definition
 
-To perform these tests requires some knowledge of the Node JS package manager, JavaScript, and assertions. Other knowledge required includes the ability to troubleshoot and configure software.
+To perform these tests requires knowledge of using the Node JS package manager, and how assertions work.
 
 Other than having Node JS, one needs to install the following Node packages:
 
@@ -206,7 +75,7 @@ Other than having Node JS, one needs to install the following Node packages:
 
 - React DOM
 
-- Babel Core (this is Babel 6)
+- Babel Core
 
 - Selenium Webdriver
 
@@ -215,6 +84,61 @@ this is why JS DOM  is needed (refer to the description after the [renderIntoDoc
 
 
 ####Methodology
+
+###Test Cases
+
+The following tables details each test case, from the files in the **Tests** and **Test** folders, and its expected result:
+
+**Server Tests  (from serverTest)**
+
+Test Case(s) | Steps | Expected Results | Status (Pass/Fail)
+--------------|-------|------------------|-------
+**Test Case** | **1.0 Retrieve Exchange Rates from API** |
+1) | Navigate to the Open Exchange Rates API link |
+2) | Check that USD dollar value is found. | The base value of 1 dollar. | Pass
+3) | Check that Euro dollar value is found. | The European exchange rate value. | Pass
+4) | Check that Japanese Yuan dollar value is found. | The Japanese Yuan exchange rate  value. | Pass
+5) | Check that British Pound dollar value is found. | The British Pound exchange rate value. | Pass
+
+**Exchange Rates Tests(from ComponentsTest)**
+
+Test Case(s) | Steps | Expected Results | Status (Pass/Fail)
+--------------|-------|------------------|-------
+**Test Case** | **2.0 Exchange Rates Component Tests** |
+1) | Check for a rendered Exchange Rates component | An existing  'Exchange Rates' component. | Pass
+2) | Check for a selection menu | An existing selection menu. | Pass
+3) | Check that the selection menu has four options | The length of the selection menu's choices is four. (empty, EUR, JPY, BPD) | Pass
+4) | Check that the values of the drop-down menu are: EUR, GBP, and JPY. | Each foreign currency value should be found. | Pass
+5) | Search for two input fields | Both input fields should be detected | Pass
+6) | Check that a US Currency value has been entered in the first input field | The sample number should be detected as being entered within the input field. | Pass
+7) | Check that a converted currency value is a number | The sample converted currency value, in the second input field, should be a number value. | Pass
+
+
+**Automated Tests (from autoTests)**
+
+Test Case(s) | Steps | Expected Results | Status (Pass/Fail)
+--------------|-------|------------------|-------
+**Test Case** | **3.0 Connecting to the Home Page** |
+1) | Search for the Home Page Title. | The home page should exist by detecting it's page title "Stock Quotes and Recco Toy App" | Pass
+2) | Search for the Navigation Bar header | The navigation bar header should exist by locating its div classname, NavBar. | Pass
+3) | Navigate to StocksPage by clicking on link, StockPage, and checking for Stocks classname. | The mouse should click on the StocksPage link, in the navigation bar, and redirect to the StocksPage. This is verified by finding its div className, 'Stocks'. | Pass
+**Test Case** | **4.0 Stock List Page** |
+1) | Check for StockList Page title | The page title for the StockList page should be detected. | Pass
+2) | Search for an input field by its tag ID. | A input field should be detected on the page. | Pass
+3) | Search for a button by its tag ID. | A button should be detected on the page. | Pass
+4) | Search for all stock options by its tag ID. | All stocks should be detected on the page. | Pass
+5) | Navigate to the Study Page by clicking on its link and checking for its page title. | The mouse should click on the Study Page link in the navigation bar and find the Study Page  title by its className, "Study Tracker". | Pass
+**Test Case** | **5.0 Study Page** |
+1) | Find a button by searching its tag ID. | The button on the page should be found. | Pass
+2) | Navigate to the Exchange Rates Page by clicking on its link and checking for it's title. | The mouse should find the link for the Currency Converter page, and click it. After the page has been navigated to, its page title should be found. | Pass
+**Test Case** | **6.0 Exchange Rates Page** |
+1) | Search for a selection menu by its tag id | The selection menu should be found | Pass
+2) | Search for an input field for US currency by its tag id | The first input field should be found. | Pass
+3) | Search for an input field for foreign currency by its tag id | The second input should be found. | Pass
+4) | Navigate back to the Home Page by clicking on its link and checking for its title | The mouse should find and click the link to go to the homepage. After redirecting to the homepage, the 'Stock Quotes and Recco Toy App' page title should be detected. | Pass
+
+
+###Demo
 
 To run tests requires the use of the command:
 
@@ -233,6 +157,3 @@ See the image below of the expected output for both component and automated test
 
 For component test output results refer to
 [this](http://s10.postimg.org/b5cfd4yyh/Untitled_picture.png) image.
-
-
-#Features Not Being Tested
