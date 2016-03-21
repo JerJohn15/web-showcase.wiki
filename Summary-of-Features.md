@@ -15,12 +15,12 @@ Here are the specific features I plan on implementing it in:
 
 **Note:** When the user selects a currency from the drop-down menu, the conversion will take place and display the output inside of the second input field.
 
-As far as tools go, I plan on using: money js and accounting js, for converting the currency and formatting the money. The API I would like to use is Yahoo's Financing API, which is free to access its data. I also plan on using Flux to manage the states of my components.
+As far as tools go, I plan on using: money js and accounting js, for converting the currency and formatting the money. The API I would like to use is the Open Exchange Rates API, which is free to access its data. 
 
 ###Login / Registration Form
 
 This feature includes a login and registration form that is accessed via the navigation bar
-and shown to the user as a modal upon clicking the "login" or "registration" button. Currently this feature includes just the modal, that will close upon clicking the "X" icon or outside of the modal, however, the final version will also incorporate, a database to store a user's credentials, user validation for those credentials, and 2 views that show the navigation bar before a user has logged in (a 'login' and 'register' button) and after (a 'logged-in user's name' and a 'logout' button). To view current design process of this feature see *Login and Registration*. 
+and shown to the user as a modal upon clicking the "login" or "registration" button. Currently this feature includes just the modal, that will close upon clicking the "X" icon or outside of the modal, however, the final version will also incorporate, a database to store a user's credentials, user validation for those credentials, and 2 views that show the navigation bar before a user has logged in (a 'login' and 'register' button) and after (a 'logged-in user's name' and a 'logout' button). To view current design process of this feature see *Login and Registration*.
 
 **Node Packages  used by this project:**
 

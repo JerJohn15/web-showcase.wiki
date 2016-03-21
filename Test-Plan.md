@@ -51,8 +51,6 @@ Each Test currently follows this criteria:
 
 3) Perform action sequences
 
-Examples are in the following sections.
-
 ##Testing Strategy
 
 ###Unit Testing
@@ -153,7 +151,7 @@ of the 'Exchange Rates' component (see the **Note** in the previous section). Wh
 
 See the image below of the expected output for both component and automated tests:
 
-![v2.2 Test](http://s11.postimg.org/6vhiszr8z/selenium_tests_v2_2.png)
+![v2.4 Test](http://s8.postimg.org/qdocicuqt/selenium_v2_4.png)
 
 For component test output results refer to
 [this](http://s10.postimg.org/b5cfd4yyh/Untitled_picture.png) image.
