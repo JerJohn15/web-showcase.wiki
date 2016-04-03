@@ -145,13 +145,13 @@ mocha --require test/setup.js --compilers js:babel-register
 ```
 
 The 'setup.js' file contains the configuration of fake DOMs used in the simulation
-of the 'Exchange Rates' component (see the **Note** in the previous section). When testing, the 'componentsTest' file is ran first, followed by the 'autoTests' file. The unit tests created follow the outline as described in the list from the **tactics** section. The test files are located within the '[test](https://github.com/JerJohn15/stock-quotes-and-recco/tree/master/test)' and [tests](https://github.com/JerJohn15/stock-quotes-and-recco/tree/master/tests) folders of the main project.
+of the 'Exchange Rates' component (see the **Note** in the previous section). When testing, the 'componentsTest' file is ran first, followed by the 'autoTests' file. The unit tests created follow the outline as described in the list from the **tactics** section. The test files are located within the '[test](https://github.com/JerJohn15/stock-quotes-and-recco/tree/master/test)' folder of the main project.
 
-**Note:** Since  **Release v2.2**, I've added automated tests with Selenium. This caused some issues with the tests performed in **serverTest**. In order to run **serverTest** you will need to move it to the 'test' folder, move **autoTests** to the 'tests' folder, and run the test command in package.json. In a future update, I plan merging these tests inside autoTests.   
+~~~**Note:** Since  **Release v2.2**, I've added automated tests with Selenium. This caused some issues with the tests performed in **serverTest**. In order to run **serverTest** you will need to move it to the 'test' folder, move **autoTests** to the 'tests' folder, and run the test command in package.json. In a future update, I plan merging these tests inside autoTests.~~~   
 
 See the image below of the expected output for both component and automated tests:
 
-![v2.4 Test](http://s8.postimg.org/qdocicuqt/selenium_v2_4.png)
+![v2.51 Test](http://s17.postimg.org/uh7fshz33/selenium_v2_51.png)
 
 For component test output results refer to
 [this](http://s10.postimg.org/b5cfd4yyh/Untitled_picture.png) image.
