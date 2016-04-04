@@ -85,7 +85,7 @@ this is why JS DOM  is needed (refer to the description after the [renderIntoDoc
 
 ###Test Cases
 
-The following tables details each test case, from the files in the **Tests** and **Test** folders, and its expected result:
+The following tables detail each test case, from the files in the **Test** folder, and its expected result:
 
 **Server Tests  (from serverTest)**
 
