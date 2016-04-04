@@ -73,12 +73,12 @@ Other than having Node JS, one needs to install the following Node packages:
 
 - React DOM
 
-- Babel Core
+- Babel Core (version 6)
 
 - Selenium Webdriver
 
 **Note:** Mocha by default does not contain DOM support when testing components, so
-this is why JS DOM  is needed (refer to the description after the [renderIntoDocument](https://facebook.github.io/react/docs/test-utils.html) method in Facebook's TestUtils class). Babel core is required in order for the mocha test command to run correctly (see the [Running Tests](https://github.com/JerJohn15/stock-quotes-and-recco) section in the project README file for more information).  
+this is why JS DOM  is needed (refer to the description after the [renderIntoDocument](https://facebook.github.io/react/docs/test-utils.html) method in Facebook's TestUtils class). Babel core (version 6)  is required in order for the mocha test command to run correctly (see the [Running Tests](https://github.com/JerJohn15/stock-quotes-and-recco) section in the project README file for more information).  
 
 
 ####Methodology
