@@ -93,10 +93,10 @@ Test Case(s) | Steps | Expected Results | Status (Pass/Fail)
 --------------|-------|------------------|-------
 **Test Case** | **1.0 Retrieve Exchange Rates from API** |
 1) | Navigate to the Open Exchange Rates API link |
-2) | Check that USD dollar value is found. | The base value of 1 dollar. | **Pass**
-3) | Check that Euro dollar value is found. | The European exchange rate value. | **Pass**
-4) | Check that Japanese Yuan dollar value is found. | The Japanese Yuan exchange rate  value. | **Pass**
-5) | Check that British Pound dollar value is found. | The British Pound exchange rate value. | **Pass**
+2) | Check that USD dollar value exists on the site. | The default base USD value. | **Pass**
+3) | Check that Euro dollar value exists on the site. | The current European exchange rate value. | **Pass**
+4) | Check that Japanese Yuan dollar value exists on the site. | The current Japanese Yuan exchange rate  value. | **Pass**
+5) | Check that British Pound dollar value exists on the site. | The current British Pound exchange rate value. | **Pass**
 
 **Exchange Rates Tests(from ComponentsTest)**
 
@@ -118,23 +118,24 @@ Test Case(s) | Steps | Expected Results | Status (Pass/Fail)
 --------------|-------|------------------|-------
 **Test Case** | **3.0 Connecting to the Home Page** |
 1) | Search for the Home Page Title. | The home page should exist by detecting it's page title "Stock Quotes and Recco Toy App" | **Pass**
-2) | Search for the Navigation Bar header | The navigation bar header should exist by locating its div classname, NavBar. | **Pass**
-3) | Navigate to StocksPage by clicking on link, StockPage, and checking for Stocks classname. | The mouse should click on the StocksPage link, in the navigation bar, and redirect to the StocksPage. This is verified by finding its div className, 'Stocks'. | **Pass**
+2) | Search for the Navigation Bar header | The navigation bar header should exist. | **Pass**
+3) | Navigate to StocksPage by clicking on link, StockPage, and checking for Stocks classname. | The mouse should click on the StocksPage link, in the navigation bar, and redirect to the StocksPage. | **Pass**
 **Test Case** | **4.0 Stock List Page** |
 1) | Check for StockList Page title | The page title for the StockList page should be detected. | **Pass**
-2) | Search for an input field by its tag ID. | A input field should be detected on the page. | **Pass**
-3) | Search for a button by its tag ID. | A button should be detected on the page. | **Pass**
-4) | Search for all stock options by its tag ID. | All stocks should be detected on the page. | **Pass**
-5) | Navigate to the Study Page by clicking on its link and checking for its page title. | The mouse should click on the Study Page link in the navigation bar and find the Study Page  title by its className, "Study Tracker". | **Pass**
+2) | Search for an input field. | A input field should be detected on the page. | **Pass**
+3) | Search for the BUY button. | The BUY button should be detected on the page. | **Pass**
+4) | Search for all stock options. | All stocks should be detected on the page. | **Pass**
+5) | Navigate to the Study Page by clicking on its link. | The mouse should click on the Study Page link in the navigation bar and find the Study Page  title by its className, "Study Tracker". | **Pass**
 **Test Case** | **5.0 Study Page** |
-1) | Find a button by searching its tag ID. | The button on the page should be found. | **Pass**
-2) | Navigate to the Exchange Rates Page by clicking on its link and checking for it's title. | The mouse should find the link for the Currency Converter page, and click it. After the page has been navigated to, its page title should be found. | **Pass**
+1) | Find a the button. | The button on the page should be found. | **Pass**
+2) | Navigate to the Exchange Rates Page by clicking on its link. | The mouse should find the link for the Currency Converter page, and click it. After the page has been navigated to, its page title should be found. | **Pass**
 **Test Case** | **6.0 Exchange Rates Page** |
-1) | Search for a selection menu by its tag id | The selection menu should be found | **Pass**
-2) | Search for an input field for US currency by its tag id | The first input field should be found. | **Pass**
-3) | Search for an input field for foreign currency by its tag id | The second input should be found. | **Pass**
-4) | Navigate back to the Home Page by clicking on its link and checking for its title | The mouse should find and click the link to go to the homepage. After redirecting to the homepage, the 'Stock Quotes and Recco Toy App' page title should be detected. | **Pass**
+1) | Search for a selection menu. | The selection menu should be found | **Pass**
+2) | Search for the input field for entering in the US currency. | The first input field should be found. | **Pass**
+3) | Search for an input field for displaying the foreign currency. | The second input should be found. | **Pass**
+4) | Navigate back to the Home Page by clicking on its link. | The mouse should find and click the link to go to the homepage. After redirecting to the homepage, the 'Stock Quotes and Recco Toy App' page title should be detected. | **Pass**
 
+ 
 
 ###Demo
 
