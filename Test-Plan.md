@@ -47,9 +47,9 @@ Each test currently follows this criteria:
 
 1) Navigate to a page
 
-2) Check for existing fields on page
+2) Check for content on page
 
-3) Perform action sequences
+3) Navigate to the next page 
 
 ##Testing Strategy
 
