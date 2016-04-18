@@ -127,7 +127,7 @@ Test Case(s) | Steps | Expected Results | Status (Pass/Fail)
 4) | Search for all stock options. | All stocks should be detected on the page. | **Pass**
 5) | Navigate to the Study Page by clicking on its link. | The mouse should click on the Study Page link in the navigation bar and find the Study Page  title by its className, "Study Tracker". | **Pass**
 **Test Case** | **5.0 Study Page** |
-1) | Find a the button. | The button on the page should be found. | **Pass**
+1) | Find  the button. | The button on the page should be found. | **Pass**
 2) | Navigate to the Exchange Rates Page by clicking on its link. | The mouse should find the link for the Currency Converter page, and click it. After the page has been navigated to, its page title should be found. | **Pass**
 **Test Case** | **6.0 Exchange Rates Page** |
 1) | Search for a selection menu. | The selection menu should be found | **Pass**
