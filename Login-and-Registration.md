@@ -2,7 +2,7 @@
 
 ###Part 1
 
-**Update:** There have been some updates to the project since the v2.1 Release. To download the original file, [go here](http://www.megafileupload.com/apoF/v2.0stock-quotes-and-recco-master.zip)
+**Update:** There have been some updates to the project since the v.021 Release. To download the original file, [go here](http://www.megafileupload.com/apoF/v2.0stock-quotes-and-recco-master.zip)
 
 *This wiki section explains how I implemented the first demo of the Login and Registration feature in my forked repository of [stock-quotes-and-recco](https://github.com/JerJohn15/stock-quotes-and-recco).* 
 
@@ -231,8 +231,8 @@ Now all that's was left to do is set the *show* and *onHide* objects inside the 
   </Modal>
 </div>
 ```
-Now that I had all of the main ingrediants made, when I ran the project, I was
-sucessfully able to get the login and registration forms to display upon a button click.
+Now that I had all of the main ingredients made, when I ran the project, I was
+successfully able to get the login and registration forms to display upon a button click.
 
 ![login-page](http://s23.postimg.org/3tx5waczv/login_modal.gif)
 
